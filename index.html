@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <meta name="theme-color" content="#0f172a">
+  <title>Лекарства от диабета · полный список</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f5f7fa;
+      color: #1e293b;
+      line-height: 1.5;
+      padding: 1rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-header { text-align: center; margin-bottom: 1.25rem; }
+    .app-header h1 { font-size: 1.8rem; font-weight: 600; color: #0f172a; }
+    .app-header p { font-size: 0.95rem; color: #475569; margin-top: 0.25rem; }
+
+    .letter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #f5f7fa;
+      padding: 0.5rem 0;
+    }
+
+    .letter-btn {
+      background: white;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+
+    .letter-btn:hover,
+    .letter-btn:focus {
+      background: #0f172a;
+      color: white;
+      border-color: #0f172a;
+      outline: none;
+    }
+
+    .drug-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-width: 820px;
+      margin: 0 auto;
+      width: 100%;
+      flex: 1;
+    }
+
+    .letter-group { margin-top: 0.75rem; }
+
+    .letter-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.4rem;
+      padding-left: 0.6rem;
+      border-left: 4px solid #2563eb;
+    }
+
+    .drug-item {
+      background: white;
+      border-radius: 0.75rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+      border: 1px solid #e9eef3;
+      padding: 0.65rem 0.9rem;
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+
+    .drug-item:hover {
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+      border-color: #cbd5e1;
+    }
+
+    .drug-name {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .drug-link {
+      color: #0f172a;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .drug-link:hover,
+    .drug-link:focus {
+      color: #2563eb;
+      border-bottom-color: #2563eb;
+      outline: none;
+    }
+
+    .drug-link::after {
+      content: "↗";
+      font-size: 0.75rem;
+      opacity: 0.5;
+      margin-left: 0.25rem;
+    }
+
+    .analog-section {
+      margin-top: 0.25rem;
+      padding-top: 0.35rem;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .analog-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #64748b;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .analog-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.75rem;
+      list-style: none;
+    }
+
+    .analog-item { font-size: 0.85rem; }
+
+    .analog-link {
+      color: #334155;
+      text-decoration: none;
+      border-bottom: 1px solid #cbd5e1;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .analog-link:hover,
+    .analog-link:focus {
+      color: #2563eb;
+      border-bottom-color: #2563eb;
+      outline: none;
+    }
+
+    .analog-link::after {
+      content: "↗";
+      font-size: 0.65rem;
+      opacity: 0.5;
+      margin-left: 0.15rem;
+    }
+
+    .footer {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      padding: 1rem 0 0.5rem;
+      border-top: 1px solid #e2e8f0;
+      max-width: 820px;
+      margin-left: auto;
+      margin-right: auto;
+      width: 100%;
+    }
+
+    .install-btn {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: #0f172a;
+      color: white;
+      border: none;
+      border-radius: 999px;
+      padding: 0.7rem 1.4rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      cursor: pointer;
+      display: none;
+      z-index: 100;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .install-btn:hover { background: #1e293b; transform: scale(1.02); }
+    .install-btn:active { transform: scale(0.98); }
+
+    @media (max-width: 480px) {
+      body { padding: 0.6rem; }
+      .app-header h1 { font-size: 1.45rem; }
+      .drug-item { padding: 0.5rem 0.7rem; }
+      .drug-name { font-size: 0.95rem; }
+      .letter-btn { padding: 0.2rem 0.6rem; font-size: 0.75rem; }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body { background: #0f172a; color: #e2e8f0; }
+      .drug-item { background: #1e293b; border-color: #334155; }
+      .drug-link { color: #f1f5f9; }
+      .drug-link:hover { color: #60a5fa; border-bottom-color: #60a5fa; }
+      .analog-link { color: #cbd5e1; border-bottom-color: #475569; }
+      .analog-link:hover { color: #60a5fa; border-bottom-color: #60a5fa; }
+      .letter-btn { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+      .letter-btn:hover { background: #60a5fa; color: #0f172a; border-color: #60a5fa; }
+      .letter-title { color: #f1f5f9; border-left-color: #60a5fa; }
+      .letter-nav { background: #0f172a; }
+      .footer { border-top-color: #334155; color: #64748b; }
+      .analog-label { color: #94a3b8; }
+      .analog-section { border-top-color: #334155; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <h1>💊 Лекарства от диабета</h1>
+    <p>Нажмите на название — откроется поиск покупки</p>
+  </header>
+
+  <nav class="letter-nav" id="letterNav" aria-label="Быстрый переход по алфавиту"></nav>
+
+  <main class="drug-list" id="drugList"></main>
+
+  <div class="footer">
+    <p>Информационный справочник. Перед применением проконсультируйтесь с врачом.</p>
+    <p style="margin-top: 0.3rem;">Поиск осуществляется через Яндекс.Маркет</p>
+  </div>
+
+  <button class="install-btn" id="installBtn">📲 Установить приложение</button>
+
+  <script>
+    // ============================================================
+    // ПОЛНЫЙ СПИСОК ИЗ ФАЙЛА + СОПОСТАВЛЕНИЕ АНАЛОГОВ ПО МНН
+    // ============================================================
+    // Каждый препарат сопоставлен с действующим веществом (МНН).
+    // Аналоги — это препараты с тем же МНН.
+    const MNN_MAP = {
+      "Агарта": "Видаглиптин",
+      "Агарта Мет": "Видаглиптин + Метформин",
+      "Актос": "Пиоглитазон",
+      "Актрапид НМ": "Инсулин человеческий растворимый",
+      "Амарил": "Глимепирид",
+      "Амарил М": "Глимепирид + Метформин",
+      "Апидра": "Инсулин глулизин",
+      "Апидра СолоСтар": "Инсулин глулизин",
+      "Ароглептол": "Дапаглифлозин",
+      "Асиглия": "Саксаглиптин",
+      "Асиглия Мет": "Саксаглиптин + Метформин",
+
+      "Баета": "Эксенатид",
+      "Баета Лонг": "Эксенатид",
+      "Биосулин Н": "Инсулин человеческий изофан",
+
+      "Виктоза": "Лираглутид",
+      "Вилдагвус": "Вилдаглиптин",
+      "Вилдаглиптин Медисорб": "Вилдаглиптин",
+      "Вилдаглиптин+Метформин Тева": "Вилдаглиптин + Метформин",
+      "Вилдарил": "Вилдаглиптин",
+      "Вилдус": "Вилдаглиптин",
+      "Випидия": "Ситаглиптин",
+
+      "Галвус": "Вилдаглиптин",
+      "Галвус Мет": "Вилдаглиптин + Метформин",
+      "Гансулин Н30": "Инсулин человеческий (30/70)",
+      "Гансулин Р": "Инсулин человеческий растворимый",
+      "Гидрамакс": "Дапаглифлозин",
+      "Глибенкламид+Метформин Озон": "Глибенкламид + Метформин",
+      "Глибенкламид-Озон": "Глибенкламид",
+      "Глидиаб": "Гликлазид",
+      "Глидиаб МВ": "Гликлазид",
+      "Глидика М": "Гликлазид + Метформин",
+      "Гликлазид Канон": "Гликлазид",
+      "Гликлазид МВ Озон": "Гликлазид",
+      "Гликлазид-АКОС": "Гликлазид",
+      "Глимекомб": "Глимепирид + Метформин",
+      "Глимепирид Канон": "Глимепирид",
+      "Глимепирид Фармстандарт": "Глимепирид",
+      "Глимепирид-Тева": "Глимепирид",
+      "Глипвило": "Вилдаглиптин",
+      "Глипвило Мет": "Вилдаглиптин + Метформин",
+      "Глиптозан": "Ситаглиптин",
+      "Глиптозан Плюс": "Ситаглиптин + Метформин",
+      "Глиформин": "Метформин",
+      "Глифура": "Метформин",
+      "Глюкобай": "Акарбоза",
+      "Глюкофаж": "Метформин",
+      "Глюкофаж Лонг": "Метформин",
+
+      "Дагливия": "Дапаглифлозин",
+      "Дапаглифлозин АстраЗенека": "Дапаглифлозин",
+      "Дапаглифлозин Гликвитабс": "Дапаглифлозин",
+      "Дапаглифлозин СЗ": "Дапаглифлозин",
+      "Дапаглифлозин-Амедарт": "Дапаглифлозин",
+      "Дапаглютаб": "Дапаглифлозин",
+      "Дапафловел": "Дапаглифлозин",
+      "Дапафорс": "Дапаглифлозин",
+      "Дапафорс Мет": "Дапаглифлозин + Метформин",
+      "Джардинс": "Эмпаглифлозин",
+      "Джардуанс": "Эмпаглифлозин",
+      "Джентадо": "Дапаглифлозин",
+      "Диабеталонг": "Гликлазид",
+      "Диабетон МВ": "Гликлазид",
+      "Диаглинид": "Гликлазид",
+      "Диапаглиф": "Дапаглифлозин",
+      "Дориван": "Вилдаглиптин",
+      "Дуонорм": "Глибенкламид + Метформин",
+
+      "Иглинид": "Репаглинид",
+      "Илдиглип": "Ситаглиптин",
+      "Инвокана": "Канаглифлозин",
+      "Инсудайв": "Инсулин гларгин",
+      "Инсулин гларгин - Фармстандарт": "Инсулин гларгин",
+      "Инсулин изофан ГЭ": "Инсулин человеческий изофан",
+      "Инсулин растворимый ГЭ": "Инсулин человеческий растворимый",
+      "Инсуман Базал": "Инсулин человеческий изофан",
+      "Инсуман Комб 25": "Инсулин человеческий (25/75)",
+      "Инсуман Комб 50": "Инсулин человеческий (50/50)",
+      "Инсуман Рапид": "Инсулин человеческий растворимый",
+
+      "Квинсента": "Дапаглифлозин",
+      "Комбоглиз Пролонг": "Глимепирид + Метформин",
+      "Ксигдуо": "Дапаглифлозин + Метформин",
+      "Ксултофи": "Дапаглифлозин",
+
+      "Лантус": "Инсулин гларгин",
+      "Лантус СолоСтар": "Инсулин гларгин",
+      "Левемир": "Инсулин детемир",
+      "Ликсумия": "Инсулин гларгин",
+      "Лусефи": "Дапаглифлозин",
+
+      "Манинил": "Глибенкламид",
+      "Мелитид": "Гликлазид",
+      "Метглюкованс": "Метформин",
+      "Метфогамма": "Метформин",
+      "Метформин Авексима": "Метформин",
+      "Метформин Канон": "Метформин",
+      "Метформин МС": "Метформин",
+      "Метформин Озон": "Метформин",
+      "Метформин СЗ": "Метформин",
+      "Метформин-Рихтер": "Метформин",
+      "Метформин-Тева": "Метформин",
+      "Монджаро": "Тирзепатид",
+
+      "Нексаглиф": "Дапаглифлозин",
+      "Новомикс 30": "Инсулин аспарт (30/70)",
+      "Новомикс 50": "Инсулин аспарт (50/50)",
+      "Новомикс 70": "Инсулин аспарт (70/30)",
+      "Новонорм": "Репаглинид",
+      "НовоРапид Пенфилл": "Инсулин аспарт",
+      "НовоРапид ФлексПен": "Инсулин аспарт",
+
+      "Оземпик": "Семаглутид",
+      "Оземпик ФлексПро": "Семаглутид",
+      "Онглайза": "Саксаглиптин",
+
+      "Пиоглит": "Пиоглитазон",
+      "Протафан НМ": "Инсулин человеческий изофан",
+
+      "Райзодег": "Инсулин деглудек + Инсулин аспарт",
+      "Репаглинид Канон": "Репаглинид",
+      "Рибелсус": "Семаглутид",
+      "Ринсулин НПХ": "Инсулин человеческий изофан",
+      "Ринсулин Р": "Инсулин человеческий растворимый",
+      "Росинсулин НПХ": "Инсулин человеческий изофан",
+      "Росинсулин С": "Инсулин человеческий растворимый",
+
+      "Саксенда": "Лираглутид",
+      "Сиофор": "Метформин",
+      "Соликуа": "Гликлазид",
+      "Старликс": "Ситаглиптин",
+      "Стеглатро": "Ситаглиптин",
+      "Стеглатро Мет": "Ситаглиптин + Метформин",
+      "Суглат": "Дапаглифлозин",
+
+      "Тражента": "Линаглиптин",
+      "Тресиба Пенфилл": "Инсулин деглудек",
+      "Тресиба ФлексТач": "Инсулин деглудек",
+      "Трулисити": "Дулаглутид",
+      "Туджео СолоСтар": "Инсулин гларгин",
+
+      "Уноглиф": "Дапаглифлозин",
+
+      "Фарсиага": "Дапаглифлозин",
+      "Фиасп": "Инсулин аспарт",
+      "Флодапи": "Дапаглифлозин",
+      "Фордап": "Дапаглифлозин",
+      "Фордиглиф": "Дапаглифлозин",
+      "Форметин": "Метформин",
+      "Формин Плива": "Метформин",
+      "Форсига": "Дапаглифлозин",
+      "Фрезка": "Дапаглифлозин",
+
+      "Хумулин 70/30": "Инсулин человеческий (70/30)",
+      "Хумулин М3": "Инсулин человеческий (30/70)",
+      "Хумулин НПХ": "Инсулин человеческий изофан",
+      "Хумулин Регуляр": "Инсулин человеческий растворимый",
+
+      "Эмпаглифлозин Гликвитабс": "Эмпаглифлозин",
+      "Эмпаглифлозин МЭЗ": "Эмпаглифлозин",
+      "Эмпаглифлозин Озон": "Эмпаглифлозин",
+      "Эмпаглифлозин Фармпроект": "Эмпаглифлозин",
+      "Эмпфлоза": "Эмпаглифлозин",
+      "Эмфорикс": "Эмпаглифлозин",
+
+      "Янувия": "Ситаглиптин",
+      "Янумет": "Ситаглиптин + Метформин",
+      "Янумет ХР": "Ситаглиптин + Метформин"
+    };
+
+    // ============================================================
+    // ГРУППИРОВКА ПО МНН ДЛЯ ПОЛУЧЕНИЯ АНАЛОГОВ
+    // ============================================================
+    function buildAnalogMap() {
+      const byMnn = {};
+      Object.entries(MNN_MAP).forEach(([drug, mnn]) => {
+        if (!byMnn[mnn]) byMnn[mnn] = [];
+        byMnn[mnn].push(drug);
+      });
+      return byMnn;
+    }
+
+    const ANALOG_MAP = buildAnalogMap();
+
+    // ============================================================
+    // ГРУППИРОВКА ПО ПЕРВОЙ БУКВЕ
+    // ============================================================
+    function groupByLetter(items) {
+      const groups = {};
+      items.forEach(name => {
+        const letter = name.trim().charAt(0).toUpperCase();
+        if (!groups[letter]) groups[letter] = [];
+        groups[letter].push(name);
+      });
+      const sortedLetters = Object.keys(groups).sort((a, b) => a.localeCompare(b, 'ru'));
+      return { groups, sortedLetters };
+    }
+
+    // ============================================================
+    // URL ПОИСКА
+    // ============================================================
+    function getSearchUrl(drugName) {
+  const query = encodeURIComponent(drugName);
+  return `https://apteka.ru/search/?q=${query}`;
+}
+
+    // ============================================================
+    // РЕНДЕР
+    // ============================================================
+    function render() {
+      const allDrugs = Object.keys(MNN_MAP);
+      const { groups, sortedLetters } = groupByLetter(allDrugs);
+
+      // Навигация по буквам
+      const nav = document.getElementById('letterNav');
+      nav.innerHTML = sortedLetters.map(letter =>
+        `<a href="#letter-${letter}" class="letter-btn">${letter}</a>`
+      ).join('');
+
+      // Список
+      const container = document.getElementById('drugList');
+      let html = '';
+
+      sortedLetters.forEach(letter => {
+        html += `<section class="letter-group" id="letter-${letter}">`;
+        html += `<h2 class="letter-title">${letter}</h2>`;
+
+        groups[letter].forEach(drug => {
+          const url = getSearchUrl(drug);
+          const mnn = MNN_MAP[drug];
+          const analogs = (ANALOG_MAP[mnn] || []).filter(a => a !== drug);
+
+          let analogsHtml = '';
+          if (analogs.length > 0) {
+            const items = analogs.map(a => {
+              const aUrl = getSearchUrl(a);
+              return `<li class="analog-item"><a href="${aUrl}" class="analog-link" target="_blank" rel="noopener noreferrer">${a}</a></li>`;
+            }).join('');
+            analogsHtml = `
+              <div class="analog-section">
+                <div class="analog-label">Аналоги (${mnn})</div>
+                <ul class="analog-list">${items}</ul>
+              </div>
+            `;
+          }
+
+          html += `
+            <div class="drug-item">
+              <div class="drug-name">
+                <a href="${url}" class="drug-link" target="_blank" rel="noopener noreferrer">${drug}</a>
+              </div>
+              ${analogsHtml}
+            </div>
+          `;
+        });
+
+        html += `</section>`;
+      });
+
+      container.innerHTML = html;
+
+      // Плавная прокрутка
+      nav.querySelectorAll('.letter-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const href = btn.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    }
+
+    // ============================================================
+    // PWA: SERVICE WORKER
+    // ============================================================
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(reg => console.log('SW зарегистрирован:', reg.scope))
+          .catch(err => console.warn('SW ошибка:', err));
+      });
+    }
+
+    // ============================================================
+    // PWA: INSTALL PROMPT
+    // ============================================================
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installBtn) installBtn.style.display = 'block';
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        console.log('PWA install:', outcome);
+        deferredPrompt = null;
+        installBtn.style.display = 'none';
+      });
+    }
+
+    window.addEventListener('appinstalled', () => {
+      console.log('PWA установлено');
+      if (installBtn) installBtn.style.display = 'none';
+    });
+
+    document.addEventListener('DOMContentLoaded', render);
+  </script>
+</body>
+</html>
